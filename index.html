@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Frontier Conquest</title>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <!-- Loading screen -->
+    <div id="loading">
+      <h1>FRONTIER CONQUEST</h1>
+      <p>Forging your realm…</p>
+      <div class="bar"><div id="loadBar"></div></div>
+      <div class="hint">Tip: Drag to box-select · Right-click to move / gather / attack</div>
+    </div>
+
+    <!-- HUD overlay -->
+    <div id="hud">
+      <!-- Resource bar -->
+      <div id="resourceBar">
+        <div class="res" id="res-wood">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#8a5a2b"/><circle cx="12" cy="12" r="6" fill="none" stroke="#5a3a1b" stroke-width="1.5"/><circle cx="12" cy="12" r="2.5" fill="#5a3a1b"/></svg>
+          <div class="info"><span class="label">Wood</span><span class="val">0</span></div>
+        </div>
+        <div class="res" id="res-food">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#a83838"/><circle cx="12" cy="12" r="5" fill="#d95555"/></svg>
+          <div class="info"><span class="label">Food</span><span class="val">0</span></div>
+        </div>
+        <div class="res" id="res-gold">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#d4a017"/><circle cx="12" cy="12" r="6" fill="#ffd86b"/><circle cx="12" cy="12" r="2" fill="#b8860b"/></svg>
+          <div class="info"><span class="label">Gold</span><span class="val">0</span></div>
+        </div>
+        <div class="res" id="res-pop">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="#9eb87a"/><circle cx="16" cy="9" r="2.8" fill="#9eb87a"/><rect x="4" y="13" width="10" height="7" rx="2" fill="#9eb87a"/><rect x="13" y="13" width="7" height="6" rx="2" fill="#9eb87a"/></svg>
+          <div class="info"><span class="label">Population</span><span class="val">0/0</span></div>
+        </div>
+        <div id="ageBadge">
+          <span class="label">Age</span>
+          <span class="val">Dark</span>
+        </div>
+      </div>
+
+      <!-- Command bar -->
+      <div id="command">
+        <div id="selPanel">
+          <div id="selPortrait">—</div>
+          <div id="selTitle">No selection</div>
+          <div id="selDesc">Click a unit or building. Drag to box-select.</div>
+          <div id="selStats"></div>
+        </div>
+        <div id="commandGrid">
+          <div id="cmdHint">Select a unit or building to see commands.</div>
+          <div id="cmdGrid"></div>
+        </div>
+        <div id="minimapWrap">
+          <canvas id="minimap" width="176" height="176"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div id="placementHint"></div>
+    <div id="selBox"></div>
+
+    <div id="gameOver">
+      <h1 id="goTitle"></h1>
+      <p id="goText"></p>
+      <button id="goRestart">PLAY AGAIN</button>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
